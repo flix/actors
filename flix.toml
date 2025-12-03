@@ -1,0 +1,6 @@
+[package]
+name        = "actors"
+description = "test"
+version     = "0.1.0"
+flix        = "0.67.1"
+authors     = ["John Doe <john@example.com>"]

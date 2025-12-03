@@ -9,64 +9,66 @@ pub enum SystemEvent {
     ///
     /// @param the name of the actor.
     ///
-    case ActorReady(Str),
+    case ActorReady(String)
 
     ///
     /// A message that represents that an actor has terminated normally.
     ///
     /// @param the name of the actor.
     ///
-    case ActorDone(Str),
+    case ActorDone(String)
 
     ///
     /// A message that represents that the actor has crashed, but it can still be resumed.
     ///
     /// @param the name of the actor.
+    /// @param the resumable behavior.
     ///
-    case ActorResumableCrash(Str, ActorBehavior),
+    case ActorResumableCrash(String, ActorBehavior)
 
     ///
     /// A message that represents that the actor has crashed and cannot be resumed.
     ///
     /// @param the name of the actor.
     ///
-    case ActorNonResumableCrash(Str),
+    case ActorNonResumableCrash(String)
 
     ///
     /// A command that the actor system should start.
-    /// TODO: should there be a Channel[Unit] to notify that the start has completed as well?
     ///
-    case SystemStart,
+    case SystemStart
 
     ///
     /// A command that the actor system should shutdown.
     ///
-    /// @param the channel on which the `Unit` value is sent once the shutdown has completed.
+    /// @param the sender on which the `Unit` value is sent once the shutdown has completed.
     ///
-    case SystemShutdown(Channel[Unit]),
+    case SystemShutdown(Sender[Unit])
 
     ///
     /// A command to send a message to a running actor.
     ///
     /// @param name: the name of the actor
     /// @param msg: the message to send
-    /// @param c: the reply channel
+    /// @param c: the reply sender
     ///
-    case SendMessage(Str, Message, Channel[Bool]),
+    case SendMessage(String, Message, Sender[Bool])
 
     ///
     /// A command to get the mailbox of an actor
     ///
     /// @param name: the name of the actor
-    /// @param c: the reply channel
-    case GetActor(Str, Channel[Option[Mailbox]]),
+    /// @param c: the reply sender
+    ///
+    case GetActor(String, Sender[Option[Mailbox]])
 
     ///
     /// A command to dynamically create a new actor
+    ///
     /// @param parent: the name of the actor that is creating another actor
     /// @param beh: the behavior of the created actor
     /// @param category: the category of the created actor
-    /// @param c: the reply channel
+    /// @param c: the reply sender
     ///
-    case CreateActor(Str, ActorBehavior, Str, Channel[Mailbox])
+    case CreateActor(String, ActorBehavior, String, Sender[Mailbox])
 }

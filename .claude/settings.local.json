@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -jar flix.jar build:*)",
+      "Bash(1)",
+      "Bash(grep:*)",
+      "WebSearch",
+      "WebFetch(domain:api.flix.dev)",
+      "Bash(java -jar flix.jar run:*)",
+      "WebFetch(domain:doc.flix.dev)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

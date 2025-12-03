@@ -7,10 +7,10 @@
 /// - ResumablyCrashed:     the actor has crashed, but may be resumed.
 /// - NonResumablyCrashed:  the actor has crashed and cannot be resumed.
 ///
-pub enum State {
-    case InTransition, // TODO: Rename to transient?
-    case Running,
-    case Stopped,
-    case ResumablyCrashed,
+pub enum State with Eq, Order, ToString {
+    case InTransition
+    case Running
+    case Stopped
+    case ResumablyCrashed
     case NonResumablyCrashed
 }
